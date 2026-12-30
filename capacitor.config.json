@@ -1,0 +1,10 @@
+{
+  "appId": "com.medcalc.pediatricanesthesia",
+  "appName": "ПедКалькулятор Анест.",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

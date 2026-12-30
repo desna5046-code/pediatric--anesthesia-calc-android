@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Педиатрический анестезиологический калькулятор (1 мес – 18 лет)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dce4f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --primary-soft: #e8f0fe;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --red-border: #fca5a5;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --border: #283548;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --primary: #4f8cff;
+      --primary-hover: #6ea2ff;
+      --primary-soft: rgba(79, 140, 255, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    /* Alerts & badges */
+    .disclaimer {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .disclaimer strong { color: var(--amber); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
+    .b-teal { background: var(--teal-soft); color: var(--teal); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+
+    /* Patient Summary Strip */
+    .summary-strip {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chip span { color: var(--text-soft); font-weight: 500; margin-right: 4px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin: 2px 0 0;
+    }
+
+    /* Inputs grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .input-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+    .segmented {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .segmented button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .segmented button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-top: 4px;
+      user-select: none;
+    }
+    .toggle-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* Presets */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .presets-label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Quick nav tabs */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Metric Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+    }
+    .metric-box.accent-blue { border-left: 4px solid var(--primary); }
+    .metric-box.accent-teal { border-left: 4px solid var(--teal); }
+    .metric-box.accent-amber { border-left: 4px solid var(--amber); }
+    .metric-box.accent-red { border-left: 4px solid var(--red); }
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .metric-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin: 4px 0 3px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .metric-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .ett-neighbors {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .ett-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .ett-pill.main {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .callout {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.4;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .callout.danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+    .callout.info {
+      background: var(--primary-soft);
+      border-color: rgba(15, 98, 254, 0.28);
+    }
+
+    /* Drugs */
+    .drug-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .drug-search {
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .drug-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drug-card.contraindicated {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+    .drug-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .drug-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .drug-inn {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 1px;
+    }
+    .drug-conc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+    .drug-conc input {
+      width: 74px;
+      padding: 4px 6px;
+      font-size: 0.84rem;
+      text-align: right;
+    }
+    .drug-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drug-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .drug-row-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .drug-row-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .drug-dose-main {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .drug-vol {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 6px;
+    }
+    .drug-max {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+    .capped-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .drug-note {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+      padding-top: 2px;
+    }
+    .drug-note.red {
+      color: var(--red);
+      font-weight: 600;
+    }
+    .drug-note.amber {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.active-row td {
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+
+    /* Sources */
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .sources-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+    .sources-list strong { display: block; margin-bottom: 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    html[data-theme="dark"] .toast { background: #e2e8f0; color: #0f172a; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .inputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .drug-grid { grid-template-columns: 1fr; }
+      .sources-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 10px 10px 44px; }
+      .inputs-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .app-header { padding: 12px 14px; }
+      .brand h1 { font-size: 1.04rem; }
+      .metric-value { font-size: 1.24rem; }
+      .summary-strip { position: static; }
+    }
+  
+    /* Android safe-area insets (cutouts / gesture bar) */
+    body {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+    }
+    .summary-strip {
+      top: env(safe-area-inset-top, 0px);
+    }
+    .toast {
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">Rx</div>
+        <div>
+          <h1>Педиатрический анестезиологический калькулятор</h1>
+          <p>Возраст 1 мес – 18 лет · Офлайн-версия · ДП, ИВЛ (PCV/VCV), гемодинамика, 14 препаратов, инфузия</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnCopy" type="button">Копировать расчёт</button>
+        <button class="btn" id="btnReset" type="button">Сброс</button>
+        <button class="btn" id="btnTheme" type="button" title="Переключить тему">Тёмная тема</button>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Клиническая памятка:</strong>
+      <span>Калькулятор предназначен для врача-анестезиолога-реаниматолога как справочный инструмент и не заменяет клиническую оценку, проверку инструкций к конкретному препарату/ампуле и локальные протоколы. Недоношенные и неонатальный период (&lt;1 мес) исключены.</span>
+    </div>
+
+    <!-- Patient Input Card -->
+    <section class="card" id="secInputs">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Данные пациента и операции</h2>
+          <p class="card-subtitle">Все разделы и концентрации пересчитываются мгновенно при изменении любого поля</p>
+        </div>
+        <span class="badge b-blue" id="ageGroupBadge">Возрастная группа</span>
+      </div>
+
+      <div class="inputs-grid">
+        <!-- Age -->
+        <div class="field">
+          <label for="ageValue">Возраст ребёнка</label>
+          <div class="input-row">
+            <input type="number" id="ageValue" min="1" max="18" step="1" value="2" />
+            <select id="ageUnit" style="width: 120px; flex-shrink: 0;">
+              <option value="months">месяцы</option>
+              <option value="years" selected>годы</option>
+            </select>
+          </div>
+          <span class="field-hint" id="ageHint">Диапазон: 1–23 мес или 1–18 лет</span>
+        </div>
+
+        <!-- Weight -->
+        <div class="field">
+          <label for="weightInput">Масса тела (кг)</label>
+          <div class="input-row">
+            <input type="number" id="weightInput" min="2" max="140" step="0.1" value="12" />
+            <button class="btn btn-sm" id="btnEstWeight" type="button" title="Подставить ориентировочный вес по возрасту">≈ Вес</button>
+          </div>
+          <span class="field-hint" id="weightEstHint">Ориентир по возрасту: 12,0 кг (лучше фактический вес)</span>
+        </div>
+
+        <!-- Surgery duration & severity -->
+        <div class="field">
+          <label for="surgeryHours">Длительность операции (ч)</label>
+          <input type="number" id="surgeryHours" min="0.5" max="24" step="0.5" value="2" />
+          <div class="segmented" role="group" aria-label="Тяжесть операции" style="margin-top:2px;">
+            <button type="button" data-severity="minor">Малая</button>
+            <button type="button" data-severity="moderate" class="active">Средняя</button>
+            <button type="button" data-severity="major">Обширная</button>
+          </div>
+        </div>
+
+        <!-- Fasting & Vent mode -->
+        <div class="field">
+          <label for="fastingHours">Длительность голодания (ч)</label>
+          <input type="number" id="fastingHours" min="0" max="24" step="0.5" value="4" />
+          <label class="toggle-label">
+            <input type="checkbox" id="includeDeficit" checked />
+            <span>Учитывать дефицит голодания</span>
+          </label>
+          <span class="field-hint">ESAIC 6-4-1: вода/прозрачные до 1 ч, грудное 4 ч, твёрдая 6 ч</span>
+        </div>
+      </div>
+
+      <div class="inputs-grid" style="margin-top:12px;">
+        <div class="field">
+          <label>Режим ИВЛ</label>
+          <div class="segmented" role="group" aria-label="Режим ИВЛ">
+            <button type="button" data-vent="PCV" class="active">PCV (по давлению)</button>
+            <button type="button" data-vent="VCV">VCV (по объёму)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="targetSpo2">Целевая SpO₂ / комментарий</label>
+          <input type="text" id="targetSpo2" value="95–98% (при ВПС/легочной патологии — индивидуально)" />
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>Контрольные примеры (быстрая проверка)</label>
+          <div class="presets" style="margin-top:0; padding-top:0; border:none;">
+            <button class="btn btn-sm" type="button" data-preset="3m">3 мес / 6 кг</button>
+            <button class="btn btn-sm" type="button" data-preset="2y">2 года / 12 кг</button>
+            <button class="btn btn-sm" type="button" data-preset="7y">7 лет / 24 кг</button>
+            <button class="btn btn-sm" type="button" data-preset="15y">15 лет / 55 кг</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Summary Strip -->
+    <div class="summary-strip" id="summaryStrip">
+      <div class="summary-chips" id="summaryChips"></div>
+      <span class="badge b-teal" id="fastingBadge">ESAIC</span>
+    </div>
+
+    <!-- Section Jump Tabs -->
+    <nav class="section-tabs" aria-label="Разделы калькулятора">
+      <button class="tab-btn active" type="button" data-target="secAll">Все разделы</button>
+      <button class="tab-btn" type="button" data-target="secAirway">Дыхательные пути</button>
+      <button class="tab-btn" type="button" data-target="secVent">ИВЛ</button>
+      <button class="tab-btn" type="button" data-target="secHemo">Гемодинамика</button>
+      <button class="tab-btn" type="button" data-target="secDrugs">Препараты (14)</button>
+      <button class="tab-btn" type="button" data-target="secFluid">Инфузия</button>
+      <button class="tab-btn" type="button" data-target="secSources">Источники</button>
+    </nav>
+
+    <!-- 1. Airway -->
+    <section class="card calc-section" id="secAirway">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. Дыхательные пути</h2>
+          <p class="card-subtitle">ЭТТ (с манжетой и без), глубина фиксации, ларингеальная маска (LMA) и клинок ларингоскопа</p>
+        </div>
+        <span class="badge b-blue">AHA PALS / Khine</span>
+      </div>
+      <div class="grid-2" id="airwayContent"></div>
+      <div id="airwayCallout"></div>
+    </section>
+
+    <!-- 2. Ventilation -->
+    <section class="card calc-section" id="secVent">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">2. Параметры ИВЛ (<span id="ventModeLabel">PCV</span>)</h2>
+          <p class="card-subtitle">Стартовые ориентиры по весу и возрасту. Всегда титровать по фактическому выдыхаемому ДО и капнографии (EtCO₂)</p>
+        </div>
+        <span class="badge b-teal" id="ventBadge">Протективная ИВЛ 6–8 мл/кг</span>
+      </div>
+      <div class="grid-4" id="ventMetrics"></div>
+      <div id="ventDetailBox" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- 3. Hemodynamics -->
+    <section class="card calc-section" id="secHemo">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">3. Возрастные нормы стабильной гемодинамики</h2>
+          <p class="card-subtitle">Целевые диапазоны ЧСС, АД, ЧДД и пороги гипотензии по AHA PALS</p>
+        </div>
+        <span class="badge b-red" id="hypoBadge">Порог гипотензии</span>
+      </div>
+      <div class="grid-4" id="hemoMetrics"></div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Возрастная группа</th>
+              <th>ЧСС (уд/мин)</th>
+              <th>САД (мм рт. ст.)</th>
+              <th>ДАД (мм рт. ст.)</th>
+              <th>СрАД (мм рт. ст.)</th>
+              <th>ЧДД (в мин)</th>
+              <th>Гипотензия (САД)</th>
+            </tr>
+          </thead>
+          <tbody id="hemoRefBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Drugs (All 14) -->
+    <section class="card calc-section" id="secDrugs">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">4. Дозировки препаратов (14 наименований)</h2>
+          <p class="card-subtitle">Разовая доза, максимальный потолок и объём в мл по стандартным российским флаконам. Концентрацию можно менять вручную.</p>
+        </div>
+        <button class="btn btn-sm" id="btnResetConc" type="button">Сбросить концентрации</button>
+      </div>
+
+      <div class="drug-controls">
+        <input class="drug-search" type="text" id="drugSearch" placeholder="Поиск: пропофол, адреналин, латран..." />
+        <div class="filter-pills" id="drugFilters">
+          <button class="tab-btn active" type="button" data-cat="all">Все (14)</button>
+          <button class="tab-btn" type="button" data-cat="induction">Индукция / релаксанты</button>
+          <button class="tab-btn" type="button" data-cat="analgesia">Анальгезия</button>
+          <button class="tab-btn" type="button" data-cat="ponv">ПОТР / ЖКТ / ГКС</button>
+          <button class="tab-btn" type="button" data-cat="abx">Антибиотики / гемостаз</button>
+          <button class="tab-btn" type="button" data-cat="emergency">Экстренные</button>
+        </div>
+      </div>
+
+      <div class="drug-grid" id="drugGrid"></div>
+    </section>
+
+    <!-- 5. Fluid Therapy -->
+    <section class="card calc-section" id="secFluid">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">5. Инфузионная терапия в периоперационном периоде</h2>
+          <p class="card-subtitle">Переключайте схему между классической Holliday-Segar (4-2-1) и упрощённой схемой ESAIC</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Схема инфузии" style="min-width:280px;">
+          <button type="button" data-fluid="hs" class="active">Holliday-Segar (4-2-1)</button>
+          <button type="button" data-fluid="esaic">ESAIC (упрощённая)</button>
+        </div>
+      </div>
+      <div id="fluidContent"></div>
+    </section>
+
+    <!-- 6. Sources -->
+    <section class="card calc-section" id="secSources">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">6. Достоверные источники и клинические рекомендации</h2>
+          <p class="card-subtitle">Формулы, возрастные нормы, дозировки и ограничения сверены с авторитетными руководствами</p>
+        </div>
+      </div>
+      <ul class="sources-list">
+        <li>
+          <strong>AHA PALS Guidelines (2025 / 2020)</strong>
+          Part 8: Pediatric Advanced Life Support — размеры ЭТТ (предпочтение трубкам с манжетой), пороги гипотензии, дозировки эпинефрина и атропина (включая нюанс с отменой минимума 0,1 мг при интубации).
+          <br /><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines" target="_blank" rel="noopener">cpr.heart.org — AHA Guidelines</a>
+        </li>
+        <li>
+          <strong>ESAIC Pre-operative Fasting in Children</strong>
+          Либеральные режимы предоперационного голодания у детей (6-4-1: прозрачные жидкости до 1 ч, грудное молоко 4 ч, смесь/твёрдая пища 6 ч).
+          <br /><a href="https://esaic.org/wp-content/uploads/2023/12/pre_operative_fasting_in_children__a_guidelin.pdf" target="_blank" rel="noopener">esaic.org — Pre-operative fasting (PDF)</a>
+        </li>
+        <li>
+          <strong>BNF for Children (BNFc) &amp; NHS IV Paracetamol</strong>
+          Дозировки в/в парацетамола (&lt;10 кг — 7,5 мг/кг, макс 30 мг/кг/сут; 10–50 кг — 15 мг/кг, макс 60 мг/кг/сут; ≥50 кг — 1 г), ондансетрона, дексаметазона, антибиотиков.
+          <br /><a href="https://bnfc.nice.org.uk/" target="_blank" rel="noopener">bnfc.nice.org.uk</a>
+        </li>
+        <li>
+          <strong>StatPearls / NCBI Bookshelf</strong>
+          Обзоры по фармакокинетике пропофола, суксаметония (противопоказания и гиперкалиемия), рокурония, метоклопрамида и выбору ЭТТ у детей.
+          <br /><a href="https://www.ncbi.nlm.nih.gov/books/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/books</a>
+        </li>
+        <li>
+          <strong>LMA Classic (Teleflex) &amp; Клинические рекомендации ФАР / ГРЛС РФ</strong>
+          Весовые диапазоны и максимальные объёмы манжеты LMA (давление не выше 60 см H₂O), стандартные концентрации российских флаконов/ампул, ограничения по Церукалу (&lt;1 года) и Омезу в/в у детей (часто off-label).
+          <br /><a href="https://www.rlsnet.ru/" target="_blank" rel="noopener">rlsnet.ru — Справочник лекарств</a> · <a href="https://far.org.ru/" target="_blank" rel="noopener">far.org.ru — ФАР</a>
+        </li>
+        <li>
+          <strong>Pediatric Fluid Therapy (Holiday-Segar &amp; ESAIC)</strong>
+          Сбалансированные изотонические кристаллоиды (Рингера ацетат/малат, Стерофундин, Ионостерил), 1–2% глюкоза у грудничков при риске гипогликемии, отказ от гипотонических растворов.
+          <br /><a href="https://anesthguide.com/topic/fluid-therapy-for-children/" target="_blank" rel="noopener">anesthguide.com — Fluid Therapy</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- State ---------------- */
+      const DEFAULT_CONC = {
+        rocuronium: 10,     // мг/мл (Эсмерон / Рокуроний 50 мг/5 мл)
+        fentanyl: 50,       // мкг/мл (0,05 мг/мл)
+        propofol: 10,       // мг/мл (1% эмульсия)
+        dexamethasone: 4,   // мг/мл
+        ondansetron: 2,     // мг/мл (Латран 4 мг/2 мл, 8 мг/4 мл)
+        paracetamol: 10,    // мг/мл (1000 мг/100 мл)
+        amoxiclav: 50,      // мг/мл по амоксициллину (1,2 г [1000/200] в 20 мл)
+        ceftriaxone: 100,   // мг/мл (1000 мг в 10 мл)
+        tranexamic: 50,     // мг/мл (250 мг/5 мл, 500 мг/10 мл)
+        metoclopramide: 5,  // мг/мл (Церукал 10 мг/2 мл)
+        omeprazole: 4,      // мг/мл (Омез 40 мг в 10 мл)
+        epinephrine_cpr: 0.1, // мг/мл (1:10 000 — развести 1 мг до 10 мл)
+        epinephrine_im: 1,    // мг/мл (1:1000 — стандартная ампула 1 мг/мл)
+        suxamethonium: 20,  // мг/мл (Листенон 100 мг/5 мл)
+        atropine: 1         // мг/мл (стандарт РФ 1 мг/мл; часто разводят до 0,1 мг/мл)
+      };
+
+      const state = {
+        ageValue: 2,
+        ageUnit: 'years',
+        weight: 12,
+        surgeryHours: 2,
+        severity: 'moderate', // minor | moderate | major
+        fastingHours: 4,
+        includeDeficit: true,
+        ventMode: 'PCV',      // PCV | VCV
+        fluidScheme: 'hs',    // hs | esaic
+        targetSpo2: '95–98% (при ВПС/легочной патологии — индивидуально)',
+        drugSearch: '',
+        drugCat: 'all',
+        conc: Object.assign({}, DEFAULT_CONC),
+        theme: 'light'
+      };
+
+      try {
+        const savedTheme = localStorage.getItem('ped_anesth_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          state.theme = savedTheme;
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+
+      /* ---------------- Helpers ---------------- */
+      const $ = (id) => document.getElementById(id);
+
+      function fmt(n, decimals = 1) {
+        if (!Number.isFinite(n)) return '—';
+        const fixed = n.toFixed(decimals);
+        return fixed.replace(/\.0$/, '').replace('.', ',');
+      }
+
+      function fmtVol(n) {
+        if (!Number.isFinite(n)) return '—';
+        if (n < 0.1) return n.toFixed(3).replace('.', ',');
+        if (n < 1) return n.toFixed(2).replace('.', ',');
+        if (n < 10) return n.toFixed(2).replace(/0$/, '').replace(/\.$/, '').replace('.', ',');
+        return n.toFixed(1).replace(/\.0$/, '').replace('.', ',');
+      }
+
+      function roundHalf(n) {
+        return Math.round(n * 2) / 2;
+      }
+
+      function getAgeMonths() {
+        if (state.ageUnit === 'months') {
+          return Math.max(1, Math.min(23, Math.round(Number(state.ageValue) || 1)));
+        }
+        return Math.max(12, Math.min(216, Math.round((Number(state.ageValue) || 1) * 12)));
+      }
+
+      function getAgeYears() {
+        return getAgeMonths() / 12;
+      }
+
+      function getAgeDisplay() {
+        const m = getAgeMonths();
+        if (state.ageUnit === 'months' || m < 24) {
+          return m + ' мес';
+        }
+        const y = Math.floor(m / 12);
+        return y + ' ' + pluralYears(y);
+      }
+
+      function pluralYears(y) {
+        const mod10 = y % 10;
+        const mod100 = y % 100;
+        if (mod10 === 1 && mod100 !== 11) return 'год';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'года';
+        return 'лет';
+      }
+
+      function estimateWeight(months) {
+        // Orienting pediatric formulas (APLS/PALS):
+        // 1–12 mo: (0.5 * months) + 4
+        // 1–5 yr: (2 * years) + 8
+        // 6–12 yr: (3 * years) + 7
+        // 13–18 yr: linear interpolation ~45–68 kg (orienting)
+        if (months <= 12) return roundHalf(0.5 * months + 4);
+        const years = months / 12;
+        if (years <= 5) return roundHalf(2 * years + 8);
+        if (years <= 12) return roundHalf(3 * years + 7);
+        const tbl = { 13: 46, 14: 51, 15: 56, 16: 61, 17: 65, 18: 68 };
+        const yFloor = Math.floor(years);
+        return tbl[yFloor] || 65;
+      }
+
+      function getWeight() {
+        return Math.max(2, Math.min(140, Number(state.weight) || 12));
+      }
+
+      function getSafeConc(key) {
+        const v = Number(state.conc[key]);
+        return v > 0 ? v : DEFAULT_CONC[key];
+      }
+
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+      }
+
+      /* ---------------- Clinical Reference Data ---------------- */
+      const HEMO_GROUPS = [
+        { key: '0-3m', label: '1–3 мес', minM: 1, maxM: 3, hr: '110–160', sbp: '65–85', dbp: '45–55', map: '50–65', rrRest: '30–60', rrVent: '30–40', hypoText: '< 70 мм рт. ст.' },
+        { key: '3-6m', label: '3–6 мес', minM: 3, maxM: 6, hr: '100–150', sbp: '70–90', dbp: '50–65', map: '55–72', rrRest: '30–45', rrVent: '28–36', hypoText: '< 70 мм рт. ст.' },
+        { key: '6-12m', label: '6–12 мес', minM: 6, maxM: 12, hr: '90–130', sbp: '80–100', dbp: '55–65', map: '62–76', rrRest: '25–40', rrVent: '25–32', hypoText: '< 70 мм рт. ст.' },
+        { key: '1-3y', label: '1–3 года', minM: 12, maxM: 36, hr: '80–125', sbp: '90–105', dbp: '55–70', map: '67–82', rrRest: '20–30', rrVent: '20–28', hypoText: '70 + 2×возраст' },
+        { key: '3-6y', label: '3–6 лет', minM: 36, maxM: 72, hr: '70–115', sbp: '95–110', dbp: '60–75', map: '72–87', rrRest: '20–25', rrVent: '18–24', hypoText: '70 + 2×возраст' },
+        { key: '6-12y', label: '6–12 лет', minM: 72, maxM: 144, hr: '60–100', sbp: '100–120', dbp: '60–75', map: '73–90', rrRest: '14–22', rrVent: '14–20', hypoText: '70 + 2×возр. (<10 л) / <90 (≥10 л)' },
+        { key: '12-18y', label: '12–18 лет', minM: 144, maxM: 217, hr: '60–100', sbp: '100–120', dbp: '70–80', map: '80–93', rrRest: '12–18', rrVent: '12–16', hypoText: '< 90 мм рт. ст.' }
+      ];
+
+      function getHemoGroup(months) {
+        for (const g of HEMO_GROUPS) {
+          if (months < g.maxM) return g;
+        }
+        return HEMO_GROUPS[HEMO_GROUPS.length - 1];
+      }
+
+      function getHypotensionThreshold(months) {
+        if (months < 12) return 70;
+        const years = months / 12;
+        if (years < 10) return Math.round(70 + 2 * Math.floor(years));
+        return 90;
+      }
+
+      function calcAirway(months, weight) {
+        const years = months / 12;
+        let cuffed, uncuffed, cuffedNote, uncuffedNote, depthTable;
+
+        // Exact tables for 1-12 mo and 1-2 yr to avoid inaccurate fractions
+        if (months <= 3) {
+          cuffed = 3.0; uncuffed = 3.5;
+          depthTable = '9–10,5 см';
+          cuffedNote = 'Таблица 1–3 мес (не по формуле)';
+          uncuffedNote = 'Таблица 1–3 мес';
+        } else if (months <= 6) {
+          cuffed = 3.0; uncuffed = 3.5;
+          depthTable = '10–11,5 см';
+          cuffedNote = 'Таблица 3–6 мес (подготовка 3,5)';
+          uncuffedNote = 'Таблица 3–6 мес (подготовка 4,0)';
+        } else if (months < 12) {
+          cuffed = 3.5; uncuffed = 4.0;
+          depthTable = '11–12 см';
+          cuffedNote = 'Таблица 6–12 мес';
+          uncuffedNote = 'Таблица 6–12 мес';
+        } else if (months < 24) {
+          cuffed = 3.5; uncuffed = 4.0;
+          depthTable = '12 см (ориентир)';
+          cuffedNote = 'Таблица 1–2 года (PALS / Khine)';
+          uncuffedNote = 'Таблица 1–2 года';
+        } else {
+          const y = years;
+          cuffed = roundHalf(y / 4 + 3.5);
+          uncuffed = roundHalf(y / 4 + 4.0);
+          if (cuffed > 7.5) cuffed = 7.5;
+          if (uncuffed > 8.0) uncuffed = 8.0;
+          depthTable = null;
+          cuffedNote = 'возраст/4 + 3,5 (округлено до 0,5 мм)';
+          uncuffedNote = 'возраст/4 + 4,0 (округлено до 0,5 мм)';
+        }
+
+        const depthByEttCuffed = cuffed * 3;
+        const depthByEttUncuffed = uncuffed * 3;
+        const depthByAge = years >= 2 ? (years / 2 + 12) : null;
+
+        // LMA strictly by weight (Teleflex Classic)
+        let lma = { size: '1', range: 'до 5 кг', maxVol: '4 мл' };
+        if (weight <= 5) lma = { size: '1', range: 'до 5 кг', maxVol: '4 мл' };
+        else if (weight <= 10) lma = { size: '1.5', range: '5–10 кг', maxVol: '7 мл' };
+        else if (weight <= 20) lma = { size: '2', range: '10–20 кг', maxVol: '10 мл' };
+        else if (weight <= 30) lma = { size: '2.5', range: '20–30 кг', maxVol: '14 мл' };
+        else if (weight <= 50) lma = { size: '3', range: '30–50 кг', maxVol: '20 мл' };
+        else if (weight <= 70) lma = { size: '4', range: '50–70 кг', maxVol: '30 мл' };
+        else if (weight <= 100) lma = { size: '5', range: '70–100 кг', maxVol: '40 мл' };
+        else lma = { size: '6', range: '> 100 кг', maxVol: '50 мл' };
+
+        // Laryngoscope blade estimate
+        let blade = 'Miller 1 (прямой)';
+        if (months < 3) blade = 'Miller 0–1 (прямой)';
+        else if (months < 12) blade = 'Miller 1 (прямой)';
+        else if (months < 36) blade = 'Miller 1–2 или Macintosh 2';
+        else if (months < 72) blade = 'Macintosh 2 (Miller 2)';
+        else if (months < 144) blade = 'Macintosh 2–3';
+        else blade = 'Macintosh 3 (реже 4 у крупных)';
+
+        return {
+          cuffed, uncuffed, cuffedNote, uncuffedNote,
+          depthTable, depthByEttCuffed, depthByEttUncuffed, depthByAge,
+          lma, blade
+        };
+      }
+
+      function calcVentilation(months, weight) {
+        let rrMin, rrMax, ie, ti, pinspDelta, pinspTotal, groupLabel;
+        if (months < 12) {
+          rrMin = 25; rrMax = 35; ie = '1:1,5'; ti = '0,6–0,7 с';
+          pinspDelta = '10–14 см H₂O'; pinspTotal = '15–18 см H₂O';
+          groupLabel = '1–12 мес';
+        } else if (months < 36) {
+          rrMin = 20; rrMax = 28; ie = '1:1,5–1:2'; ti = '0,7–0,85 с';
+          pinspDelta = '10–14 см H₂O'; pinspTotal = '15–18 см H₂O';
+          groupLabel = '1–3 года';
+        } else if (months < 72) {
+          rrMin = 18; rrMax = 24; ie = '1:2'; ti = '0,8–1,0 с';
+          pinspDelta = '10–14 см H₂O'; pinspTotal = '15–18 см H₂O';
+          groupLabel = '3–6 лет';
+        } else if (months < 144) {
+          rrMin = 14; rrMax = 20; ie = '1:2'; ti = '1,0–1,2 с';
+          pinspDelta = '10–14 см H₂O'; pinspTotal = '14–18 см H₂O';
+          groupLabel = '6–12 лет';
+        } else {
+          rrMin = 12; rrMax = 16; ie = '1:2'; ti = '1,1–1,4 с';
+          pinspDelta = '10–14 см H₂O'; pinspTotal = '14–18 см H₂O';
+          groupLabel = '12–18 лет';
+        }
+
+        const tvMin = 6 * weight;
+        const tvMax = 8 * weight;
+        const mvMin = (tvMin * rrMin) / 1000;
+        const mvMax = (tvMax * rrMax) / 1000;
+        const trigger = weight < 10 ? '0,5–1 л/мин (поток)' : '1–2 л/мин (поток)';
+        const peep = '4–5 см H₂O';
+        const fio2 = '0,3–0,5 (индукция/пробуждение до 0,8–1,0)';
+
+        return { rrMin, rrMax, tvMin, tvMax, mvMin, mvMax, ie, ti, pinspDelta, pinspTotal, peep, fio2, trigger, groupLabel };
+      }
+
+      /* ---------------- Drugs (All 14) ---------------- */
+      function buildDrugs(months, weight) {
+        const years = months / 12;
+        const c = getSafeConc;
+
+        // Propofol age-stratified induction
+        let propIndMin = 2.5, propIndMax = 3.5, propIndLabel = 'Индукция (дети 1–12 лет)';
+        if (months < 12) { propIndMin = 3; propIndMax = 4; propIndLabel = 'Индукция (груднички 1–12 мес)'; }
+        else if (months >= 144) { propIndMin = 1.5; propIndMax = 2.5; propIndLabel = 'Индукция (подростки ≥12 лет)'; }
+
+        // Paracetamol IV exact weight rules
+        let pcmDose, pcmMaxDaily, pcmRule;
+        if (weight < 10) {
+          pcmDose = 7.5 * weight;
+          pcmMaxDaily = 30 * weight;
+          pcmRule = '<10 кг: 7,5 мг/кг (макс 30 мг/кг/сут)';
+        } else if (weight < 50) {
+          pcmDose = 15 * weight;
+          pcmMaxDaily = 60 * weight;
+          pcmRule = '10–50 кг: 15 мг/кг (макс 60 мг/кг/сут)';
+        } else {
+          pcmDose = 1000;
+          pcmMaxDaily = 4000;
+          pcmRule = '≥50 кг: 1000 мг (макс 4000 мг/сут)';
+        }
+
+        // Dexamethasone PONV cap (4–8 mg, display 8 mg cap with 4–8 mg note)
+        const dexPonvRaw = 0.15 * weight;
+        const dexPonvDose = Math.min(dexPonvRaw, 8);
+        const dexCroupMin = Math.min(0.15 * weight, 16);
+        const dexCroupMax = Math.min(0.6 * weight, 16);
+
+        // Suxamethonium age-based
+        const suxIvRate = months < 12 ? 2 : (months < 144 ? 1.5 : 1);
+        const suxIvRaw = suxIvRate * weight;
+        const suxIv = Math.min(suxIvRaw, 150);
+        const suxImRaw = 4 * weight;
+        const suxIm = Math.min(suxImRaw, 150);
+
+        // Atropine max single dose: 0.5 mg children, 1 mg adolescents (≥12 yr or ≥50 kg)
+        const atroMax = (years >= 12 || weight >= 50) ? 1.0 : 0.5;
+        const atroRaw = 0.02 * weight;
+        const atroDose = Math.min(atroRaw, atroMax);
+
+        // Epinephrine IM anaphylaxis cap: 0.3 mg (<30 kg) / 0.5 mg (≥30 kg)
+        const epiImMax = weight < 30 ? 0.3 : 0.5;
+        const epiImRaw = 0.01 * weight;
+        const epiImDose = Math.min(epiImRaw, epiImMax);
+
+        return [
+          {
+            id: 'rocuronium',
+            name: 'Рокуроний',
+            inn: 'Rocuronium bromide (Эсмерон)',
+            cat: 'induction',
+            catLabel: 'Релаксант',
+            badgeClass: 'b-purple',
+            concKey: 'rocuronium',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('Стандартная интубация (0,6 мг/кг)', 0.6 * weight, 100, 'мг', c('rocuronium')),
+              makeRow('RSI / быстрая (1,2 мг/кг)', 1.2 * weight, 100, 'мг', c('rocuronium')),
+              makeRangeRow('Поддержание (0,1–0,15 мг/кг)', 0.1 * weight, 0.15 * weight, 100, 'мг', c('rocuronium'))
+            ],
+            note: 'Стероидный недеполяризующий миорелаксант. Начало 60–90 с (при RSI быстрее). Доза зависит от клиренса; у грудничков возможно удлинение действия. Антидот: сугаммадекс.',
+            noteTone: ''
+          },
+          {
+            id: 'fentanyl',
+            name: 'Фентанил',
+            inn: 'Fentanyl citrate (опиоидный анальгетик)',
+            cat: 'analgesia',
+            catLabel: 'Опиоид',
+            badgeClass: 'b-blue',
+            concKey: 'fentanyl',
+            concUnit: 'мкг/мл',
+            rows: [
+              makeRow('Низкая доза (1 мкг/кг)', 1 * weight, 100, 'мкг', c('fentanyl')),
+              makeRow('Стандарт (2 мкг/кг)', 2 * weight, 200, 'мкг', c('fentanyl')),
+              makeRow('Высокая / интубация (3 мкг/кг)', 3 * weight, 250, 'мкг', c('fentanyl'))
+            ],
+            note: 'Вводить медленно (риск ригидности грудной клетки и брадикардии, особенно у грудничков). Стандарт ампулы РФ: 0,05 мг/мл = 50 мкг/мл.',
+            noteTone: 'amber'
+          },
+          {
+            id: 'propofol',
+            name: 'Пропофол',
+            inn: 'Propofol 1% (эмульсия)',
+            cat: 'induction',
+            catLabel: 'Анестетик',
+            badgeClass: 'b-purple',
+            concKey: 'propofol',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRangeRow(propIndLabel + ` (${fmt(propIndMin)}–${fmt(propIndMax)} мг/кг)`, propIndMin * weight, propIndMax * weight, 300, 'мг', c('propofol')),
+              {
+                label: 'Поддержание TIVA (ориентир)',
+                main: `${fmt(6 * weight, 0)}–${fmt(12 * weight, 0)} мг/ч`,
+                vol: `${fmtVol((6 * weight) / c('propofol'))}–${fmtVol((12 * weight) / c('propofol'))} мл/ч`,
+                maxText: '100–200 мкг/кг/мин (6–12 мг/кг/ч); малышам часто выше',
+                capped: false
+              }
+            ],
+            note: 'Малышам требуется больше мг/кг (больший объём распределения), подросткам — меньше. Предупреждение: риск PRIS при длительной/высокодозной инфузии (>4–5 мг/кг/ч >48 ч) и учёт липидной нагрузки.',
+            noteTone: 'amber'
+          },
+          {
+            id: 'dexamethasone',
+            name: 'Дексаметазон',
+            inn: 'Dexamethasone sodium phosphate',
+            cat: 'ponv',
+            catLabel: 'ГКС / ПОТР',
+            badgeClass: 'b-teal',
+            concKey: 'dexamethasone',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('Профилактика ПОТР (0,15 мг/кг)', dexPonvRaw, 8, 'мг', c('dexamethasone'), 'макс. 4–8 мг (потолок здесь 8 мг)'),
+              makeRangeRow('Отёк ДП / круп (0,15–0,6 мг/кг)', dexCroupMin, dexCroupMax, 16, 'мг', c('dexamethasone'), 'макс. 16 мг')
+            ],
+            note: 'Для ПОТР обычно достаточно 0,15 мг/кг (макс. 4–8 мг, часто ограничивают 4–5 мг у мелких и 8 мг у крупных). Учитывать риск гипергликемии и медленное в/в введение (зуд промежности при быстром болюсе).',
+            noteTone: ''
+          },
+          {
+            id: 'ondansetron',
+            name: 'Латран (ондансетрон)',
+            inn: 'Ondansetron (антиэметик 5-HT₃)',
+            cat: 'ponv',
+            catLabel: 'ПОТР',
+            badgeClass: 'b-teal',
+            concKey: 'ondansetron',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('0,1 мг/кг (профилактика ПОТР)', 0.1 * weight, 4, 'мг', c('ondansetron')),
+              makeRow('0,15 мг/кг (стандарт / лечение)', 0.15 * weight, 4, 'мг', c('ondansetron'))
+            ],
+            note: 'Максимальная разовая педиатрическая доза для ПОТР: 4 мг. Осторожно при врождённом/приобретённом удлинении интервала QT.',
+            noteTone: ''
+          },
+          {
+            id: 'paracetamol',
+            name: 'Парацетамол в/в',
+            inn: 'Paracetamol (Инфулган / Перфалган)',
+            cat: 'analgesia',
+            catLabel: 'Анальгетик',
+            badgeClass: 'b-blue',
+            concKey: 'paracetamol',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('Разовая доза (вводить за 15 мин)', pcmDose, weight >= 50 ? 1000 : 1000, 'мг', c('paracetamol'), pcmRule),
+              {
+                label: 'Макс. суточная доза',
+                main: `${fmt(pcmMaxDaily, 0)} мг/сут`,
+                vol: `${fmtVol(pcmMaxDaily / c('paracetamol'))} мл/сут`,
+                maxText: 'интервал 4–6 ч (у <10 кг 6–8 ч)',
+                capped: false
+              }
+            ],
+            note: 'Критически важно соблюдать весовые пороги (<10 кг = 7,5 мг/кг; 10–50 кг = 15 мг/кг; ≥50 кг = 1000 мг) для профилактики гепатотоксичности.',
+            noteTone: weight < 10 ? 'amber' : ''
+          },
+          {
+            id: 'amoxiclav',
+            name: 'Амоксиклав (амоксициллин/клавуланат)',
+            inn: 'Расчёт по амоксициллину! Флакон 1,2 г = 1000/200 мг',
+            cat: 'abx',
+            catLabel: 'Антибиотик',
+            badgeClass: 'b-green',
+            concKey: 'amoxiclav',
+            concUnit: 'мг/мл (амокс.)',
+            rows: [
+              makeRow('Профилактика 25 мг/кг (по амокс.)', 25 * weight, 1000, 'мг', c('amoxiclav'), 'макс. 1000 мг по амокс. / 1,2 г фл.'),
+              makeRow('Профилактика 30 мг/кг (по амокс.)', 30 * weight, 1000, 'мг', c('amoxiclav'), 'макс. 1000 мг по амокс. / 1,2 г фл.')
+            ],
+            note: 'Расчёт строго по компоненту амоксициллина! Если флакон 1,2 г (1000 мг амоксициллина + 200 мг клавуланата) разведён в 20 мл → концентрация 50 мг/мл по амоксициллину. Вводить за 30–60 мин до разреза.',
+            noteTone: ''
+          },
+          {
+            id: 'ceftriaxone',
+            name: 'Цефтриаксон в/в',
+            inn: 'Ceftriaxone (цефалоспорин III пок.)',
+            cat: 'abx',
+            catLabel: 'Антибиотик',
+            badgeClass: 'b-green',
+            concKey: 'ceftriaxone',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('50 мг/кг (профилактика / терапия)', 50 * weight, 2000, 'мг', c('ceftriaxone'), 'макс. 2000 мг (2 г) в/в')
+            ],
+            note: 'ВНИМАНИЕ: фармацевтически несовместим с кальций-содержащими растворами (Рингер, Стерофундин, Гартмана) — риск преципитации! Вводить через отдельную линию или хорошо промыть 0,9% NaCl.',
+            noteTone: 'red'
+          },
+          {
+            id: 'tranexamic',
+            name: 'Транексам (транексамовая кислота)',
+            inn: 'Tranexamic acid (антифибринолитик)',
+            cat: 'abx',
+            catLabel: 'Гемостаз',
+            badgeClass: 'b-green',
+            concKey: 'tranexamic',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('Нагрузка 10 мг/кг (за 10–15 мин)', 10 * weight, 1000, 'мг', c('tranexamic')),
+              makeRow('Нагрузка 15 мг/кг (за 10–15 мин)', 15 * weight, 1000, 'мг', c('tranexamic')),
+              {
+                label: 'Поддержание (опционально)',
+                main: `${fmt(1 * weight, 1)}–${fmt(5 * weight, 1)} мг/ч`,
+                vol: `${fmtVol((1 * weight) / c('tranexamic'))}–${fmtVol((5 * weight) / c('tranexamic'))} мл/ч`,
+                maxText: '1–5 мг/кг/ч по кровопотере и типу операции',
+                capped: false
+              }
+            ],
+            note: 'Макс. нагрузочная доза 1000 мг (1 г). Вводить медленно в/в (при быстром болюсе возможна гипотензия). Корректировать при почечной недостаточности.',
+            noteTone: ''
+          },
+          {
+            id: 'metoclopramide',
+            name: 'Церукал (метоклопрамид)',
+            inn: 'Metoclopramide (резерв ПОТР)',
+            cat: 'ponv',
+            catLabel: 'Резерв ПОТР',
+            badgeClass: months < 12 ? 'b-red' : 'b-amber',
+            concKey: 'metoclopramide',
+            concUnit: 'мг/мл',
+            contraindicated: months < 12,
+            rows: months < 12
+              ? [{ label: 'Статус для возраста < 1 года', main: 'ПРОТИВОПОКАЗАН', vol: '', maxText: 'Повышенный риск экстрапирамидных реакций и метгемоглобинемии', capped: false }]
+              : [
+                  makeRow('0,1 мг/кг (резерв)', 0.1 * weight, 10, 'мг', c('metoclopramide')),
+                  makeRow('0,15 мг/кг (макс. расчётная)', 0.15 * weight, 10, 'мг', c('metoclopramide'))
+                ],
+            note: months < 12
+              ? 'ПРОТИВОПОКАЗАН детям в возрасте до 1 года (ГРЛС РФ / BNFc).'
+              : 'Препарат резерва (2–3 линия) из-за риска экстрапирамидных расстройств (острая дистония, особенно у детей и подростков). Макс. разовая доза 10 мг.',
+            noteTone: months < 12 ? 'red' : 'amber'
+          },
+          {
+            id: 'omeprazole',
+            name: 'Омез (омепразол в/в)',
+            inn: 'Omeprazole (ИПП)',
+            cat: 'ponv',
+            catLabel: 'ЖКТ / off-label',
+            badgeClass: 'b-amber',
+            concKey: 'omeprazole',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('Ориентир 0,5 мг/кг', 0.5 * weight, 40, 'мг', c('omeprazole')),
+              makeRow('Ориентир 1 мг/кг', 1 * weight, 40, 'мг', c('omeprazole'))
+            ],
+            note: 'Честно по ГРЛС РФ / BNFc: парентеральный омепразол у детей часто применяется off-label и только по строгим показаниям (альтернатива при невозможности энтерального приёма, стрессовые язвы/ЖКК). Макс. разовая доза 40 мг.',
+            noteTone: 'amber'
+          },
+          {
+            id: 'epinephrine',
+            name: 'Адреналин (эпинефрин)',
+            inn: 'Epinephrine — 3 сценария и разные разведения!',
+            cat: 'emergency',
+            catLabel: 'Экстренный',
+            badgeClass: 'b-red',
+            concKey: 'epinephrine_cpr',
+            concUnit: 'мг/мл (СЛР)',
+            extraConc: { key: 'epinephrine_im', label: 'Конц. в/м (анафилаксия)', unit: 'мг/мл' },
+            rows: [
+              makeRow('СЛР в/в или в/к (10 мкг/кг = 0,01 мг/кг)', 0.01 * weight, 1, 'мг', c('epinephrine_cpr'), 'макс. 1 мг · 0,1 мл/кг раствора 1:10 000'),
+              makeRow('Анафилаксия в/м (10 мкг/кг = 0,01 мг/кг)', epiImRaw, epiImMax, 'мг', c('epinephrine_im'), `макс. ${fmt(epiImMax, 1)} мг (1:1000 в переднебоковое бедро)`),
+              {
+                label: 'Инфузия при шоке (справочно)',
+                main: `${fmt(0.05 * weight, 2)}–${fmt(0.5 * weight, 2)} мкг/мин`,
+                vol: 'титровать по АД/перфузии',
+                maxText: '0,05–0,5 мкг/кг/мин (старт 0,05–0,1 мкг/кг/мин)',
+                capped: false
+              }
+            ],
+            note: 'Сверяйте концентрацию дважды! Стандартная ампула РФ 1 мг/мл (1:1000) подходит для в/м при анафилаксии; для СЛР в/в её необходимо развести 1:10 (1 мл + 9 мл 0,9% NaCl → 0,1 мг/мл = 1:10 000).',
+            noteTone: 'red'
+          },
+          {
+            id: 'suxamethonium',
+            name: 'Листенон (суксаметоний)',
+            inn: 'Suxamethonium / Succinylcholine',
+            cat: 'induction',
+            catLabel: 'Деполяризующий',
+            badgeClass: 'b-red',
+            concKey: 'suxamethonium',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow(`В/в (${fmt(suxIvRate, 1)} мг/кг — по возрасту)`, suxIvRaw, 150, 'мг', c('suxamethonium'), 'груднички 2, дети 1,5, подростки 1 мг/кг; макс. 150 мг'),
+              makeRow('В/м при ларингоспазме (4 мг/кг)', suxImRaw, 150, 'мг', c('suxamethonium'), 'резерв без в/в доступа; макс. 100–150 мг')
+            ],
+            note: 'КРАСНОЕ ПРЕДУПРЕЖДЕНИЕ: противопоказан при подозрении на миопатии (вкл. недиагностированные у мальчиков раннего возраста), злокачественную гипертермию в анамнезе, тяжёлые ожоги/краш/денервацию (>24–48 ч), гиперкалиемию. Риск брадикардии/асистолии при повторной дозе.',
+            noteTone: 'red'
+          },
+          {
+            id: 'atropine',
+            name: 'Атропин в/в',
+            inn: 'Atropine sulfate (М-холиноблокатор)',
+            cat: 'emergency',
+            catLabel: 'Экстренный',
+            badgeClass: 'b-red',
+            concKey: 'atropine',
+            concUnit: 'мг/мл',
+            rows: [
+              makeRow('0,02 мг/кг (макс. ' + fmt(atroMax, 1) + ' мг)', atroRaw, atroMax, 'мг', c('atropine'), 'дети макс. 0,5 мг · подростки макс. 1 мг')
+            ],
+            note: 'Актуальный нюанс AHA PALS (2015–2025): старый «минимум 0,1 мг» ОТМЕНЁН для премедикации при интубации (парадоксальная брадикардия маловероятна). Примечание: в самой графической блок-схеме лечения симптоматической брадикардии AHA ещё сохраняет запись 0,1 мг. Для точного набора малых доз разведите 1 мг в 10 мл (0,1 мг/мл).',
+            noteTone: 'amber'
+          }
+        ];
+      }
+
+      function makeRow(label, rawDose, maxDose, unit, conc, customMaxText) {
+        const capped = rawDose > maxDose;
+        const dose = capped ? maxDose : rawDose;
+        const vol = dose / conc;
+        let doseStr = unit === 'мкг' ? `${fmt(dose, 0)} мкг` : `${fmt(dose, dose < 1 ? 2 : 1)} мг`;
+        const maxText = customMaxText || `макс. ${fmt(maxDose, maxDose < 1 ? 2 : 0)} ${unit}`;
+        return {
+          label,
+          main: doseStr,
+          vol: `${fmtVol(vol)} мл`,
+          maxText,
+          capped
+        };
+      }
+
+      function makeRangeRow(label, rawMin, rawMax, maxDose, unit, conc, customMaxText) {
+        const capped = rawMax > maxDose;
+        const dMin = Math.min(rawMin, maxDose);
+        const dMax = Math.min(rawMax, maxDose);
+        const vMin = dMin / conc;
+        const vMax = dMax / conc;
+        const main = (dMin === dMax)
+          ? `${fmt(dMax, dMax < 1 ? 2 : 1)} ${unit}`
+          : `${fmt(dMin, dMin < 1 ? 2 : 1)}–${fmt(dMax, dMax < 1 ? 2 : 1)} ${unit}`;
+        const vol = (vMin === vMax)
+          ? `${fmtVol(vMax)} мл`
+          : `${fmtVol(vMin)}–${fmtVol(vMax)} мл`;
+        return {
+          label,
+          main,
+          vol,
+          maxText: customMaxText || `макс. ${fmt(maxDose, 0)} ${unit}`,
+          capped
+        };
+      }
+
+      /* ---------------- Fluid Therapy ---------------- */
+      function calcFluid(months, weight) {
+        const dur = Math.max(0.5, Number(state.surgeryHours) || 1);
+        const fast = Math.max(0, Number(state.fastingHours) || 0);
+
+        // Holliday-Segar 4-2-1 maintenance (ml/h)
+        let maint = 0;
+        if (weight <= 10) maint = weight * 4;
+        else if (weight <= 20) maint = 40 + (weight - 10) * 2;
+        else maint = 60 + (weight - 20) * 1;
+
+        // Surgery losses (ml/kg/h)
+        const sevMap = {
+          minor: { min: 2, max: 4, label: 'Малая (2–4 мл/кг/ч)' },
+          moderate: { min: 4, max: 6, label: 'Средняя (4–6 мл/кг/ч)' },
+          major: { min: 6, max: 8, label: 'Обширная (6–8 мл/кг/ч)' }
+        };
+        const sev = sevMap[state.severity] || sevMap.moderate;
+        const lossMid = ((sev.min + sev.max) / 2) * weight;
+
+        // Fasting deficit (ml)
+        const deficit = state.includeDeficit ? maint * fast : 0;
+
+        // Hourly rates for HS (50% 1st h, 25% 2nd h, 25% 3rd h)
+        const hsH1 = maint + lossMid + deficit * 0.5;
+        const hsH2 = maint + lossMid + deficit * 0.25;
+        const hsH3 = maint + lossMid + deficit * 0.25;
+        const hsH4 = maint + lossMid;
+
+        // Total HS over duration
+        let hsTotal = 0;
+        let rem = dur;
+        const hsSeq = [hsH1, hsH2, hsH3];
+        for (let i = 0; i < hsSeq.length && rem > 0; i++) {
+          const step = Math.min(1, rem);
+          hsTotal += hsSeq[i] * step;
+          rem -= step;
+        }
+        if (rem > 0) hsTotal += hsH4 * rem;
+
+        // ESAIC simplified: 10 ml/kg/h balanced isotonic crystalloid + boluses 10-20 ml/kg
+        const esaicRate = 10 * weight;
+        const esaicTotal = esaicRate * dur;
+        const bolusMin = 10 * weight;
+        const bolusMax = 20 * weight;
+
+        const needsGlucose = months < 24 || weight < 12;
+
+        return {
+          dur, fast, maint, sev, deficit,
+          hsH1, hsH2, hsH3, hsH4, hsTotal,
+          esaicRate, esaicTotal, bolusMin, bolusMax, needsGlucose
+        };
+      }
+
+      /* ---------------- Render Functions ---------------- */
+      function renderAll() {
+        const months = getAgeMonths();
+        const weight = getWeight();
+        const airway = calcAirway(months, weight);
+        const vent = calcVentilation(months, weight);
+        const hemo = getHemoGroup(months);
+        const hypo = getHypotensionThreshold(months);
+        const fluid = calcFluid(months, weight);
+        const drugs = buildDrugs(months, weight);
+
+        // Age & weight hints
+        $('ageGroupBadge').textContent = `${hemo.label} · ${getAgeDisplay()}`;
+        const estW = estimateWeight(months);
+        $('weightEstHint').textContent = `Ориентир по возрасту: ${fmt(estW, 1)} кг (лучше фактический вес)`;
+        $('hypoBadge').textContent = `Гипотензия: САД < ${hypo} мм рт. ст.`;
+        $('fastingBadge').textContent = state.fastingHours <= 1 ? 'Либеральное голодание (ESAIC)' : `Голодание: ${fmt(state.fastingHours, 1)} ч`;
+
+        // Sticky summary strip
+        $('summaryChips').innerHTML = `
+          <div class="chip"><span>Возраст:</span>${getAgeDisplay()}</div>
+          <div class="chip"><span>Вес:</span>${fmt(weight, 1)} кг</div>
+          <div class="chip"><span>ЭТТ (манж.):</span>${fmt(airway.cuffed, 1)} мм</div>
+          <div class="chip"><span>LMA:</span>${airway.lma.size}</div>
+          <div class="chip"><span>ДО:</span>${fmt(vent.tvMin, 0)}–${fmt(vent.tvMax, 0)} мл</div>
+          <div class="chip"><span>Гипотензия:</span>&lt;${hypo}</div>
+        `;
+
+        // 1. Airway
+        const cMinus = Math.max(2.5, airway.cuffed - 0.5);
+        const cPlus = airway.cuffed + 0.5;
+        const uMinus = Math.max(3.0, airway.uncuffed - 0.5);
+        const uPlus = airway.uncuffed + 0.5;
+
+        const depthDiff = airway.depthByAge !== null && Math.abs(airway.depthByAge - airway.depthByEttCuffed) > 0.5;
+
+        $('airwayContent').innerHTML = `
+          <div class="metric-box accent-blue">
+            <div class="metric-label">ЭТТ с манжетой (предпочтительно по PALS 2025)</div>
+            <div class="metric-value">${fmt(airway.cuffed, 1)} мм ID</div>
+            <div class="metric-sub">${airway.cuffedNote}</div>
+            <div class="ett-neighbors">
+              <span class="ett-pill">−0,5: ${fmt(cMinus, 1)}</span>
+              <span class="ett-pill main">${fmt(airway.cuffed, 1)}</span>
+              <span class="ett-pill">+0,5: ${fmt(cPlus, 1)}</span>
+            </div>
+          </div>
+
+          <div class="metric-box accent-teal">
+            <div class="metric-label">ЭТТ без манжеты (справочно)</div>
+            <div class="metric-value">${fmt(airway.uncuffed, 1)} мм ID</div>
+            <div class="metric-sub">${airway.uncuffedNote}</div>
+            <div class="ett-neighbors">
+              <span class="ett-pill">−0,5: ${fmt(uMinus, 1)}</span>
+              <span class="ett-pill main">${fmt(airway.uncuffed, 1)}</span>
+              <span class="ett-pill">+0,5: ${fmt(uPlus, 1)}</span>
+            </div>
+          </div>
+
+          <div class="metric-box accent-amber">
+            <div class="metric-label">Глубина стояния ЭТТ (от резцов / края рта)</div>
+            <div class="metric-value">${fmt(airway.depthByEttCuffed, 1)} см <small style="font-size:0.78rem; font-weight:600; color:var(--text-soft);">(ID×3 манж.)</small></div>
+            <div class="metric-sub">
+              ${airway.depthByAge !== null ? `По возрасту (возраст/2 + 12): <strong>${fmt(airway.depthByAge, 1)} см</strong><br>` : `Табличный ориентир грудничкам: <strong>${airway.depthTable}</strong><br>`}
+              По ID×3 без манжеты: ${fmt(airway.depthByEttUncuffed, 1)} см. Обязательно подтверждать аускультацией и EtCO₂!
+            </div>
+          </div>
+
+          <div class="metric-box accent-blue">
+            <div class="metric-label">Ларингеальная маска (LMA) и клинок</div>
+            <div class="metric-value">LMA ${airway.lma.size} <small style="font-size:0.82rem; font-weight:600; color:var(--text-soft);">(${airway.lma.range})</small></div>
+            <div class="metric-sub">
+              Макс. объём манжеты: <strong>до ${airway.lma.maxVol}</strong> (давление в манжете <strong>не превышать 60 см H₂O</strong>).<br>
+              Клинок ларингоскопа: <strong>${airway.blade}</strong>.
+            </div>
+          </div>
+        `;
+
+        $('airwayCallout').innerHTML = depthDiff
+          ? `<div class="callout warn"><strong>Расхождение формул глубины &gt; 0,5 см:</strong> ID×3 даёт ${fmt(airway.depthByEttCuffed, 1)} см, а возраст/2 + 12 даёт ${fmt(airway.depthByAge, 1)} см. Формулы показаны раздельно (не усредняются); ориентируйтесь на аускультацию обеих половин грудной клетки и глубину манжеты за связками.</div>`
+          : '';
+
+        // 2. Ventilation
+        $('ventModeLabel').textContent = state.ventMode;
+        $('ventMetrics').innerHTML = `
+          <div class="metric-box accent-teal">
+            <div class="metric-label">Дыхательный объём (TV / ДО)</div>
+            <div class="metric-value">${fmt(vent.tvMin, 0)}–${fmt(vent.tvMax, 0)} мл</div>
+            <div class="metric-sub">6–8 мл/кг (${fmt(weight, 1)} кг)</div>
+          </div>
+          <div class="metric-box accent-blue">
+            <div class="metric-label">Частота дыхания (RR / ЧД)</div>
+            <div class="metric-value">${vent.rrMin}–${vent.rrMax} /мин</div>
+            <div class="metric-sub">Возрастная группа: ${vent.groupLabel}</div>
+          </div>
+          <div class="metric-box accent-teal">
+            <div class="metric-label">Минутная вентиляция (MV / МОД)</div>
+            <div class="metric-value">${fmt(vent.mvMin, 2)}–${fmt(vent.mvMax, 2)} л/мин</div>
+            <div class="metric-sub">TV × RR · коррекция по EtCO₂</div>
+          </div>
+          <div class="metric-box accent-amber">
+            <div class="metric-label">Целевая SpO₂</div>
+            <div class="metric-value" style="font-size:1.05rem;">${escapeHtml(state.targetSpo2 || '95–98%')}</div>
+            <div class="metric-sub">FiO₂: ${vent.fio2}</div>
+          </div>
+        `;
+
+        if (state.ventMode === 'PCV') {
+          $('ventDetailBox').innerHTML = `
+            <div class="grid-3">
+              <div class="metric-box">
+                <div class="metric-label">Стартовое Pinsp (ΔP над PEEP)</div>
+                <div class="metric-value" style="font-size:1.15rem;">${vent.pinspDelta}</div>
+                <div class="metric-sub">Суммарное давление: ${vent.pinspTotal}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">PEEP / I:E / Ti</div>
+                <div class="metric-value" style="font-size:1.15rem;">${vent.peep} · ${vent.ie}</div>
+                <div class="metric-sub">Время вдоха Ti: ${vent.ti}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Триггер / FiO₂</div>
+                <div class="metric-value" style="font-size:1.02rem;">${vent.trigger}</div>
+                <div class="metric-sub">Стартовая FiO₂: ${vent.fio2}</div>
+              </div>
+            </div>
+            <div class="callout warn"><strong>Внимание при PCV:</strong> заданное давление является лишь стартовым ориентиром! Обязательно <strong>титруйте Pinsp по фактическому выдыхаемому ДО (VTe = ${fmt(vent.tvMin, 0)}–${fmt(vent.tvMax, 0)} мл)</strong>, симметричной экскурсии грудной клетки и капнографии.</div>
+          `;
+        } else {
+          $('ventDetailBox').innerHTML = `
+            <div class="grid-3">
+              <div class="metric-box">
+                <div class="metric-label">Целевой TV (VCV)</div>
+                <div class="metric-value" style="font-size:1.15rem;">${fmt(vent.tvMin, 0)}–${fmt(vent.tvMax, 0)} мл</div>
+                <div class="metric-sub">Ограничение Ppeak &lt; 25–30 см H₂O</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">PEEP / I:E / Ti</div>
+                <div class="metric-value" style="font-size:1.15rem;">${vent.peep} · ${vent.ie}</div>
+                <div class="metric-sub">Время вдоха Ti: ${vent.ti}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Учёт сжимаемого объёма</div>
+                <div class="metric-value" style="font-size:1.02rem;">Контур / утечка</div>
+                <div class="metric-sub">У младенцев &lt;10 кг точнее PCV или контроль VTe на коннекторе ЭТТ</div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. Hemodynamics
+        $('hemoMetrics').innerHTML = `
+          <div class="metric-box accent-blue">
+            <div class="metric-label">ЧСС (норма)</div>
+            <div class="metric-value">${hemo.hr} <small style="font-size:0.78rem;">уд/мин</small></div>
+            <div class="metric-sub">Под анестезией допустимо умеренное снижение</div>
+          </div>
+          <div class="metric-box accent-teal">
+            <div class="metric-label">АД САД / ДАД</div>
+            <div class="metric-value">${hemo.sbp} / ${hemo.dbp}</div>
+            <div class="metric-sub">СрАД (ориентир): ${hemo.map} мм рт. ст.</div>
+          </div>
+          <div class="metric-box accent-blue">
+            <div class="metric-label">ЧДД (покой / ИВЛ)</div>
+            <div class="metric-value">${hemo.rrRest} <small style="font-size:0.78rem;">в мин</small></div>
+            <div class="metric-sub">Стартовая ЧД на ИВЛ: ${hemo.rrVent} /мин</div>
+          </div>
+          <div class="metric-box accent-red">
+            <div class="metric-label">Порог гипотензии (PALS)</div>
+            <div class="metric-value">&lt; ${hypo} <small style="font-size:0.78rem;">мм рт. ст.</small></div>
+            <div class="metric-sub">${months < 12 ? '1–12 мес: САД < 70' : (months < 120 ? '1–10 лет: 70 + 2×возраст' : '≥10 лет: САД < 90')}</div>
+          </div>
+        `;
+
+        $('hemoRefBody').innerHTML = HEMO_GROUPS.map(g => `
+          <tr class="${g.key === hemo.key ? 'active-row' : ''}">
+            <td>${g.label}${g.key === hemo.key ? ' ★' : ''}</td>
+            <td>${g.hr}</td>
+            <td>${g.sbp}</td>
+            <td>${g.dbp}</td>
+            <td>${g.map}</td>
+            <td>${g.rrRest}</td>
+            <td>${g.hypoText}</td>
+          </tr>
+        `).join('');
+
+        // 4. Drugs
+        const q = state.drugSearch.trim().toLowerCase();
+        const filteredDrugs = drugs.filter(d => {
+          const matchCat = state.drugCat === 'all' || d.cat === state.drugCat;
+          const matchQ = !q || d.name.toLowerCase().includes(q) || d.inn.toLowerCase().includes(q) || d.note.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        $('drugGrid').innerHTML = filteredDrugs.length ? filteredDrugs.map(d => {
+          const concVal = state.conc[d.concKey];
+          const extraInput = d.extraConc ? `
+            <div class="drug-conc" style="margin-top:4px;">
+              <span>${d.extraConc.label}:</span>
+              <input type="number" step="0.01" min="0.01" value="${state.conc[d.extraConc.key]}" data-conc-key="${d.extraConc.key}" aria-label="${d.extraConc.label}" />
+              <span>${d.extraConc.unit}</span>
+            </div>` : '';
+
+          const rowsHtml = d.rows.map(r => `
+            <div class="drug-row">
+              <div class="drug-row-label">${r.label}</div>
+              <div class="drug-row-val">
+                <span class="drug-dose-main">${r.main}</span>
+                ${r.vol ? `<span class="drug-vol">${r.vol}</span>` : ''}
+                ${r.capped ? '<span class="capped-tag">MAX</span>' : ''}
+                <span class="drug-max">${r.maxText}</span>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <article class="drug-card ${d.contraindicated ? 'contraindicated' : ''}">
+              <div class="drug-top">
+                <div>
+                  <h3 class="drug-name">${d.name}</h3>
+                  <div class="drug-inn">${d.inn}</div>
+                </div>
+                <span class="badge ${d.badgeClass}">${d.catLabel}</span>
+              </div>
+              <div class="drug-conc">
+                <span>Конц.:</span>
+                <input type="number" step="0.01" min="0.01" value="${concVal}" data-conc-key="${d.concKey}" aria-label="Концентрация ${d.name}" />
+                <span>${d.concUnit}</span>
+              </div>
+              ${extraInput}
+              <div class="drug-rows">${rowsHtml}</div>
+              <div class="drug-note ${d.noteTone}">${d.note}</div>
+            </article>
+          `;
+        }).join('') : `<div class="callout info" style="grid-column: 1 / -1;">По запросу «${escapeHtml(state.drugSearch)}» препараты не найдены.</div>`;
+
+        // 5. Fluid Therapy
+        if (state.fluidScheme === 'hs') {
+          $('fluidContent').innerHTML = `
+            <div class="grid-4">
+              <div class="metric-box accent-blue">
+                <div class="metric-label">1-й час</div>
+                <div class="metric-value">${fmt(fluid.hsH1, 0)} мл/ч</div>
+                <div class="metric-sub">База + потери ${state.includeDeficit ? '+ 50% дефицита' : '(без дефицита)'}</div>
+              </div>
+              <div class="metric-box accent-blue">
+                <div class="metric-label">2-й час</div>
+                <div class="metric-value">${fmt(fluid.hsH2, 0)} мл/ч</div>
+                <div class="metric-sub">База + потери ${state.includeDeficit ? '+ 25% дефицита' : '(без дефицита)'}</div>
+              </div>
+              <div class="metric-box accent-blue">
+                <div class="metric-label">3-й час / далее</div>
+                <div class="metric-value">${fmt(fluid.hsH3, 0)} / ${fmt(fluid.hsH4, 0)}</div>
+                <div class="metric-sub">мл/ч (4-й ч+: только база + потери)</div>
+              </div>
+              <div class="metric-box accent-teal">
+                <div class="metric-label">Итого за ${fmt(fluid.dur, 1)} ч</div>
+                <div class="metric-value">${fmt(fluid.hsTotal, 0)} мл</div>
+                <div class="metric-sub">База 4-2-1: ${fmt(fluid.maint, 0)} мл/ч · Дефицит: ${fmt(fluid.deficit, 0)} мл</div>
+              </div>
+            </div>
+            <div class="callout info">
+              <strong>Расчёт:</strong> База Holliday-Segar = <strong>${fmt(fluid.maint, 0)} мл/ч</strong> + операционные потери <strong>${fluid.sev.label}</strong> (${fmt(((fluid.sev.min + fluid.sev.max) / 2) * weight, 0)} мл/ч).
+              ${state.includeDeficit ? `Предоперационный дефицит (${fmt(fluid.fast, 1)} ч голодания) распределён 50% / 25% / 25%.` : 'Предоперационный дефицит не учитывается (актуально при соблюдении либерального режима ESAIC 6-4-1).'}
+            </div>
+          `;
+        } else {
+          $('fluidContent').innerHTML = `
+            <div class="grid-3">
+              <div class="metric-box accent-teal">
+                <div class="metric-label">Базовая скорость (ESAIC)</div>
+                <div class="metric-value">${fmt(fluid.esaicRate, 0)} мл/ч</div>
+                <div class="metric-sub">10 мл/кг/ч сбалансированного изотонического кристаллоида</div>
+              </div>
+              <div class="metric-box accent-blue">
+                <div class="metric-label">Итого за ${fmt(fluid.dur, 1)} ч</div>
+                <div class="metric-value">${fmt(fluid.esaicTotal, 0)} мл</div>
+                <div class="metric-sub">Без учёта дополнительных болюсов по кровопотере</div>
+              </div>
+              <div class="metric-box accent-amber">
+                <div class="metric-label">Болюсы по клинике / потерям</div>
+                <div class="metric-value">${fmt(fluid.bolusMin, 0)}–${fmt(fluid.bolusMax, 0)} мл</div>
+                <div class="metric-sub">10–20 мл/кг (оценка ЧСС, АД, СНК, диуреза, лактата)</div>
+              </div>
+            </div>
+          `;
+        }
+
+        $('fluidContent').innerHTML += `
+          <div class="callout ${fluid.needsGlucose ? 'warn' : ''}">
+            <strong>Рекомендуемые растворы:</strong> сбалансированные изотонические кристаллоиды (Рингера ацетат/малат, Стерофундин, Ионостерил).
+            ${fluid.needsGlucose ? '<br><strong>Для грудничков и детей раннего возраста:</strong> рассмотреть добавление <strong>1–2% глюкозы</strong> в сбалансированном растворе при риске гипогликемии + контроль гликемии интраоперационно!' : ''}
+            <br><span style="color:var(--red); font-weight:600;">Избегать гипотонических растворов (риск интра-/послеоперационной гипонатриемии)!</span>
+          </div>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---------------- Copy Patient Card ---------------- */
+      function buildCopyText() {
+        const months = getAgeMonths();
+        const weight = getWeight();
+        const airway = calcAirway(months, weight);
+        const vent = calcVentilation(months, weight);
+        const hemo = getHemoGroup(months);
+        const hypo = getHypotensionThreshold(months);
+        const fluid = calcFluid(months, weight);
+        const drugs = buildDrugs(months, weight);
+
+        const lines = [
+          `ПЕДИАТРИЧЕСКИЙ АНЕСТЕЗИОЛОГИЧЕСКИЙ РАСЧЁТ`,
+          `Возраст: ${getAgeDisplay()} | Вес: ${fmt(weight, 1)} кг | Операция: ${fmt(state.surgeryHours, 1)} ч (${state.severity}) | Голодание: ${fmt(state.fastingHours, 1)} ч`,
+          ``,
+          `[ДЫХАТЕЛЬНЫЕ ПУТИ]`,
+          `ЭТТ с манжетой: ${fmt(airway.cuffed, 1)} мм (резерв ${fmt(Math.max(2.5, airway.cuffed - 0.5), 1)} / ${fmt(airway.cuffed + 0.5, 1)})`,
+          `ЭТТ без манжеты: ${fmt(airway.uncuffed, 1)} мм (резерв ${fmt(Math.max(3, airway.uncuffed - 0.5), 1)} / ${fmt(airway.uncuffed + 0.5, 1)})`,
+          `Глубина: ID×3 = ${fmt(airway.depthByEttCuffed, 1)} см` + (airway.depthByAge !== null ? ` | возраст/2+12 = ${fmt(airway.depthByAge, 1)} см` : ` | таблица: ${airway.depthTable}`),
+          `LMA: ${airway.lma.size} (${airway.lma.range}, макс. ${airway.lma.maxVol}, ≤60 см H2O) | Клинок: ${airway.blade}`,
+          ``,
+          `[ИВЛ — ${state.ventMode}]`,
+          `ДО: ${fmt(vent.tvMin, 0)}–${fmt(vent.tvMax, 0)} мл | ЧД: ${vent.rrMin}–${vent.rrMax}/мин | МОД: ${fmt(vent.mvMin, 2)}–${fmt(vent.mvMax, 2)} л/мин`,
+          `Pinsp (ΔP): ${vent.pinspDelta} (всего ${vent.pinspTotal}) | PEEP: ${vent.peep} | I:E: ${vent.ie} | Ti: ${vent.ti}`,
+          ``,
+          `[ГЕМОДИНАМИКА]`,
+          `ЧСС: ${hemo.hr} | АД: ${hemo.sbp}/${hemo.dbp} (СрАД ${hemo.map}) | Порог гипотензии PALS: САД < ${hypo} мм рт. ст.`,
+          ``,
+          `[ИНФУЗИЯ (${state.fluidScheme === 'hs' ? 'Holliday-Segar 4-2-1' : 'ESAIC'})]`,
+          state.fluidScheme === 'hs'
+            ? `1ч: ${fmt(fluid.hsH1, 0)} мл/ч | 2ч: ${fmt(fluid.hsH2, 0)} мл/ч | 3ч: ${fmt(fluid.hsH3, 0)} мл/ч | Итого за ${fmt(fluid.dur, 1)}ч: ${fmt(fluid.hsTotal, 0)} мл`
+            : `База: ${fmt(fluid.esaicRate, 0)} мл/ч | Итого за ${fmt(fluid.dur, 1)}ч: ${fmt(fluid.esaicTotal, 0)} мл | Болюсы: ${fmt(fluid.bolusMin, 0)}–${fmt(fluid.bolusMax, 0)} мл`,
+          ``,
+          `[ПРЕПАРАТЫ]`
+        ];
+
+        for (const d of drugs) {
+          const rStr = d.rows.map(r => `${r.label}: ${r.main}${r.vol ? ' (' + r.vol + ')' : ''}${r.capped ? ' [MAX]' : ''}`).join('; ');
+          lines.push(`- ${d.name}: ${rStr}`);
+        }
+        return lines.join('\n');
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('Расчёт скопирован в буфер обмена'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Расчёт скопирован в буфер обмена');
+        } catch (e) {
+          showToast('Не удалось скопировать автоматически');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      $('ageValue').addEventListener('input', (e) => {
+        state.ageValue = e.target.value;
+        renderAll();
+      });
+
+      $('ageUnit').addEventListener('change', (e) => {
+        const newUnit = e.target.value;
+        if (newUnit === 'months' && state.ageUnit === 'years') {
+          state.ageValue = Math.min(23, Math.max(1, Math.round(Number(state.ageValue) * 12)));
+          $('ageValue').min = '1';
+          $('ageValue').max = '23';
+        } else if (newUnit === 'years' && state.ageUnit === 'months') {
+          state.ageValue = Math.max(1, Math.min(18, Math.round(Number(state.ageValue) / 12) || 1));
+          $('ageValue').min = '1';
+          $('ageValue').max = '18';
+        }
+        state.ageUnit = newUnit;
+        $('ageValue').value = state.ageValue;
+        renderAll();
+      });
+
+      $('weightInput').addEventListener('input', (e) => {
+        state.weight = e.target.value;
+        renderAll();
+      });
+
+      $('btnEstWeight').addEventListener('click', () => {
+        const est = estimateWeight(getAgeMonths());
+        state.weight = est;
+        $('weightInput').value = est;
+        renderAll();
+        showToast(`Подставлен ориентировочный вес ${fmt(est, 1)} кг`);
+      });
+
+      $('surgeryHours').addEventListener('input', (e) => {
+        state.surgeryHours = e.target.value;
+        renderAll();
+      });
+
+      $('fastingHours').addEventListener('input', (e) => {
+        state.fastingHours = e.target.value;
+        renderAll();
+      });
+
+      $('includeDeficit').addEventListener('change', (e) => {
+        state.includeDeficit = e.target.checked;
+        renderAll();
+      });
+
+      $('targetSpo2').addEventListener('input', (e) => {
+        state.targetSpo2 = e.target.value;
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-severity]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-severity]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.severity = btn.getAttribute('data-severity');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-vent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-vent]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.ventMode = btn.getAttribute('data-vent');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-fluid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-fluid]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.fluidScheme = btn.getAttribute('data-fluid');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-preset');
+          if (p === '3m') { state.ageUnit = 'months'; state.ageValue = 3; state.weight = 6; $('ageValue').min = '1'; $('ageValue').max = '23'; }
+          if (p === '2y') { state.ageUnit = 'years'; state.ageValue = 2; state.weight = 12; $('ageValue').min = '1'; $('ageValue').max = '18'; }
+          if (p === '7y') { state.ageUnit = 'years'; state.ageValue = 7; state.weight = 24; $('ageValue').min = '1'; $('ageValue').max = '18'; }
+          if (p === '15y') { state.ageUnit = 'years'; state.ageValue = 15; state.weight = 55; $('ageValue').min = '1'; $('ageValue').max = '18'; }
+          $('ageUnit').value = state.ageUnit;
+          $('ageValue').value = state.ageValue;
+          $('weightInput').value = state.weight;
+          renderAll();
+          showToast(`Загружен пример: ${getAgeDisplay()} / ${fmt(state.weight, 1)} кг`);
+        });
+      });
+
+      // Section tabs
+      document.querySelectorAll('.section-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.section-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.getAttribute('data-target');
+          document.querySelectorAll('.calc-section').forEach(sec => {
+            if (target === 'secAll' || sec.id === target) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          });
+        });
+      });
+
+      // Drug search & filters
+      $('drugSearch').addEventListener('input', (e) => {
+        state.drugSearch = e.target.value;
+        renderAll();
+      });
+
+      document.querySelectorAll('#drugFilters .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#drugFilters .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.drugCat = btn.getAttribute('data-cat');
+          renderAll();
+        });
+      });
+
+      // Delegate concentration edits inside drugGrid (avoid losing focus on every keystroke)
+      $('drugGrid').addEventListener('change', (e) => {
+        const key = e.target.getAttribute('data-conc-key');
+        if (!key) return;
+        const val = Number(e.target.value);
+        if (val > 0) {
+          state.conc[key] = val;
+          renderAll();
+        }
+      });
+
+      $('btnResetConc').addEventListener('click', () => {
+        state.conc = Object.assign({}, DEFAULT_CONC);
+        renderAll();
+        showToast('Стандартные концентрации восстановлены');
+      });
+
+      $('btnCopy').addEventListener('click', () => copyToClipboard(buildCopyText()));
+
+      $('btnReset').addEventListener('click', () => {
+        state.ageUnit = 'years';
+        state.ageValue = 2;
+        state.weight = 12;
+        state.surgeryHours = 2;
+        state.severity = 'moderate';
+        state.fastingHours = 4;
+        state.includeDeficit = true;
+        state.ventMode = 'PCV';
+        state.fluidScheme = 'hs';
+        state.targetSpo2 = '95–98% (при ВПС/легочной патологии — индивидуально)';
+        state.drugSearch = '';
+        state.drugCat = 'all';
+        state.conc = Object.assign({}, DEFAULT_CONC);
+
+        $('ageUnit').value = 'years';
+        $('ageValue').min = '1';
+        $('ageValue').max = '18';
+        $('ageValue').value = 2;
+        $('weightInput').value = 12;
+        $('surgeryHours').value = 2;
+        $('fastingHours').value = 4;
+        $('includeDeficit').checked = true;
+        $('targetSpo2').value = state.targetSpo2;
+        $('drugSearch').value = '';
+
+        document.querySelectorAll('[data-severity]').forEach(b => b.classList.toggle('active', b.getAttribute('data-severity') === 'moderate'));
+        document.querySelectorAll('[data-vent]').forEach(b => b.classList.toggle('active', b.getAttribute('data-vent') === 'PCV'));
+        document.querySelectorAll('[data-fluid]').forEach(b => b.classList.toggle('active', b.getAttribute('data-fluid') === 'hs'));
+        document.querySelectorAll('#drugFilters .tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
+        renderAll();
+        showToast('Параметры сброшены');
+      });
+
+      function updateThemeButton() {
+        $('btnTheme').textContent = state.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+      }
+      $('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        try { localStorage.setItem('ped_anesth_theme', state.theme); } catch (e) {}
+        updateThemeButton();
+      });
+
+      updateThemeButton();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
